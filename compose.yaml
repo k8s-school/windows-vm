@@ -29,5 +29,7 @@ services:
     volumes:
       - ./storage:/storage
       - ./shared:/shared
+      # Host music folder, visible in Windows as \\host.lan\Data\Music
+      - ${MUSIC_DIR:-${HOME}/Music}:/shared/Music
     restart: unless-stopped
     stop_grace_period: 2m
